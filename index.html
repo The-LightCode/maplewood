@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maplewood Prep – Prepare. Perform. Prevail.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #06112B;
+    --navy-mid: #0D1F4C;
+    --electric: #00E5A0;
+    --electric-dim: #00B07A;
+    --lime: #C8F53A;
+    --sky: #7BC8FF;
+    --white: #FFFFFF;
+    --off-white: #F0F4FF;
+    --muted: #8898C0;
+    --card-bg: #0A1830;
+    --border: rgba(0,229,160,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3.5rem;
+    background: rgba(6,17,43,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: var(--electric);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    color: var(--navy); font-size: 1.2rem;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.1rem; color: var(--white);
+  }
+
+  .brand-name span {
+    display: block; font-size: 0.6rem; font-weight: 400;
+    color: var(--electric); letter-spacing: 0.18em; text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 0.875rem;
+    font-weight: 500; transition: color 0.2s; letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--electric); }
+
+  .nav-actions { display: flex; gap: 0.8rem; }
+
+  .btn-ghost {
+    background: transparent; color: var(--white);
+    padding: 0.55rem 1.2rem; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+    font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--electric); color: var(--electric); }
+
+  .btn-green {
+    background: var(--electric); color: var(--navy);
+    padding: 0.55rem 1.4rem; border: none; border-radius: 6px;
+    font-family: 'Outfit', sans-serif; font-size: 0.85rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .btn-green:hover { background: var(--lime); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 3.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,229,160,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 80%, rgba(123,200,255,0.06) 0%, transparent 50%),
+      var(--navy);
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 750px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.3);
+    color: var(--electric); padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 2rem;
+  }
+
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 1.02;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title .highlight {
+    color: var(--electric);
+    position: relative;
+  }
+
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+    background: var(--electric); border-radius: 2px;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.75;
+    max-width: 550px; margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+
+  .btn-primary-lg {
+    background: var(--electric); color: var(--navy);
+    padding: 0.9rem 2.2rem; border: none; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary-lg:hover { background: var(--lime); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,229,160,0.3); }
+
+  .btn-outline-lg {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2.2rem; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline-lg:hover { border-color: var(--electric); color: var(--electric); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap;
+  }
+
+  .hero-stat .number {
+    font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800;
+    color: var(--electric); line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .hero-image-panel {
+    position: absolute; right: 0; top: 80px; bottom: 0;
+    width: 42%; z-index: 0; overflow: hidden;
+  }
+
+  .hero-image-panel::before {
+    content: ''; position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(90deg, var(--navy) 0%, transparent 40%);
+  }
+
+  .hero-main-img {
+    width: 100%; height: 100%;
+    background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900&q=80') center/cover;
+    filter: saturate(0.7) brightness(0.6);
+  }
+
+  .hero-float-card {
+    position: absolute; z-index: 3;
+    background: rgba(10,24,48,0.9); border: 1px solid var(--border);
+    backdrop-filter: blur(16px); border-radius: 12px; padding: 1.2rem 1.5rem;
+  }
+
+  .hero-float-card.card-1 { bottom: 30%; right: 3rem; min-width: 200px; }
+  .hero-float-card.card-2 { top: 30%; right: 40%; min-width: 160px; }
+
+  .float-card-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .float-card-value { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--electric); }
+  .float-card-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SECTION COMMON */
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--electric); margin-bottom: 1rem;
+  }
+  .section-label::before { content: '//'; opacity: 0.5; }
+
+  .section-h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.1;
+  }
+
+  /* FEATURES STRIP */
+  .features-strip {
+    padding: 4rem 3.5rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  }
+
+  .feature-item {
+    background: var(--navy); padding: 2.5rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+    transition: background 0.3s;
+  }
+  .feature-item:hover { background: var(--card-bg); }
+
+  .feature-icon { font-size: 2rem; }
+  .feature-item h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; }
+  .feature-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+  /* PROGRAMMES */
+  .programmes { padding: 7rem 3.5rem; }
+  .programmes-header { margin-bottom: 3.5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+
+  .programmes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .prog-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .prog-card:hover { transform: translateY(-6px); border-color: var(--electric); box-shadow: 0 20px 50px rgba(0,229,160,0.1); }
+
+  .prog-img {
+    height: 180px; background-size: cover; background-position: center;
+    position: relative;
+  }
+  .prog-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, var(--card-bg) 0%, transparent 50%);
+  }
+
+  .prog-card:nth-child(1) .prog-img { background-image: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=500&q=80'); }
+  .prog-card:nth-child(2) .prog-img { background-image: url('https://images.unsplash.com/photo-1588075592446-265fd1e6a66c?w=500&q=80'); }
+  .prog-card:nth-child(3) .prog-img { background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80'); }
+  .prog-card:nth-child(4) .prog-img { background-image: url('https://images.unsplash.com/photo-1616587894172-6a3ade5bf4d7?w=500&q=80'); }
+  .prog-card:nth-child(5) .prog-img { background-image: url('https://images.unsplash.com/photo-1560785496-3c9d27877182?w=500&q=80'); }
+  .prog-card:nth-child(6) .prog-img { background-image: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=80'); }
+
+  .prog-content { padding: 1.5rem; }
+  .prog-tag {
+    display: inline-block; background: rgba(0,229,160,0.1); color: var(--electric);
+    padding: 0.25rem 0.7rem; border-radius: 4px; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .prog-content h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .prog-content p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+  .prog-ages { display: block; margin-top: 1rem; font-size: 0.78rem; color: var(--sky); font-weight: 500; }
+
+  /* WHY US */
+  .why-us {
+    padding: 7rem 3.5rem;
+    background: var(--card-bg);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+
+  .why-us-image {
+    position: relative;
+  }
+
+  .why-main-img {
+    width: 100%; height: 480px; border-radius: 12px; overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=700&q=80') center/cover;
+  }
+
+  .why-accent-box {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--electric); color: var(--navy);
+    padding: 2rem; border-radius: 12px; min-width: 200px;
+    box-shadow: 0 20px 50px rgba(0,229,160,0.3);
+  }
+
+  .why-accent-box .big { font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1; }
+  .why-accent-box .sub { font-size: 0.85rem; font-weight: 600; margin-top: 0.3rem; }
+
+  .why-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+
+  .why-feature {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem; border: 1px solid var(--border); border-radius: 8px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-feature:hover { border-color: var(--electric); background: rgba(0,229,160,0.03); }
+
+  .why-feature-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(0,229,160,0.1); display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .why-feature-text h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .why-feature-text p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+  /* ADMISSIONS */
+  .admissions-sec {
+    padding: 7rem 3.5rem;
+  }
+
+  .admissions-header { text-align: center; margin-bottom: 4rem; }
+
+  .admissions-timeline {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative; max-width: 1000px; margin: 0 auto 4rem;
+  }
+
+  .admissions-timeline::before {
+    content: ''; position: absolute; top: 28px; left: 60px; right: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--electric), var(--sky));
+    z-index: 0;
+  }
+
+  .timeline-step { text-align: center; position: relative; z-index: 1; }
+  .timeline-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--navy); border: 3px solid var(--electric);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--electric);
+  }
+  .timeline-step h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .timeline-step p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; padding: 0 0.5rem; }
+
+  .admissions-form-wrapper {
+    max-width: 800px; margin: 0 auto;
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 16px; padding: 3rem;
+  }
+
+  .form-header { margin-bottom: 2rem; }
+  .form-header h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; }
+  .form-header p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+
+  .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-field label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .form-field input, .form-field select, .form-field textarea {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--white); padding: 0.75rem 1rem; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    border-color: var(--electric);
+    box-shadow: 0 0 0 3px rgba(0,229,160,0.1);
+  }
+  .form-field select option { background: var(--navy); }
+  .form-field textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%; background: var(--electric); color: var(--navy);
+    padding: 1rem; border: none; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em;
+  }
+  .form-submit:hover { background: var(--lime); transform: translateY(-1px); }
+
+  /* TESTIMONIALS */
+  .testimonials-sec {
+    padding: 7rem 3.5rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,229,160,0.04) 0%, transparent 70%),
+                var(--navy);
+  }
+  .testimonials-sec .section-h2 { text-align: center; margin-bottom: 3rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testi-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 2rem; transition: transform 0.3s;
+  }
+  .testi-card:hover { transform: translateY(-4px); border-color: rgba(0,229,160,0.4); }
+  .stars { color: var(--electric); font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+  .testi-text { font-size: 0.9rem; color: #B0C4E8; line-height: 1.75; margin-bottom: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 0.8rem; }
+  .testi-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--electric), var(--sky));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: var(--navy); font-size: 0.9rem;
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* CTA BAND */
+  .cta-band {
+    padding: 5rem 3.5rem;
+    background: linear-gradient(135deg, var(--electric) 0%, #00B07A 100%);
+    text-align: center;
+  }
+  .cta-band h2 {
+    font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800; color: var(--navy); margin-bottom: 1rem;
+  }
+  .cta-band p { color: rgba(6,17,43,0.7); font-size: 1.05rem; margin-bottom: 2rem; }
+  .cta-btn {
+    background: var(--navy); color: var(--electric);
+    padding: 1rem 2.5rem; border: none; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cta-btn:hover { background: #06112B; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  /* NEWS */
+  .news-sec { padding: 7rem 3.5rem; }
+  .news-header-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .news-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .news-card:hover { transform: translateY(-5px); border-color: rgba(0,229,160,0.3); }
+  .news-img {
+    height: 200px; background-size: cover; background-position: center;
+  }
+  .news-card:nth-child(1) .news-img { background-image: url('https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&q=80'); }
+  .news-card:nth-child(2) .news-img { background-image: url('https://images.unsplash.com/photo-1573496799515-eebbb63814f2?w=400&q=80'); }
+  .news-card:nth-child(3) .news-img { background-image: url('https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=400&q=80'); }
+  .news-body { padding: 1.5rem; }
+  .news-tag-chip {
+    display: inline-block; background: rgba(0,229,160,0.1); color: var(--electric);
+    padding: 0.2rem 0.7rem; border-radius: 4px; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.7rem;
+  }
+  .news-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.35; }
+  .news-date { font-size: 0.75rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    background: #040D1E; padding: 4rem 3.5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand-text { color: var(--muted); font-size: 0.875rem; line-height: 1.7; margin-top: 1rem; max-width: 280px; }
+  .footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--electric); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--electric); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-bottom p { color: var(--muted); font-size: 0.8rem; }
+
+  /* PAGE SYSTEM */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+  #page-home { display: block; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--card-bg); border: 1px solid var(--border);
+    max-width: 500px; width: 90%; padding: 3rem; border-radius: 16px;
+    position: relative; animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-close-btn {
+    position: absolute; top: 1rem; right: 1rem;
+    background: rgba(255,255,255,0.08); border: none; color: var(--white);
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-box h2 { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .modal-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1.8rem; }
+
+  @media (max-width: 1100px) {
+    .hero-image-panel { display: none; }
+    .programmes-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-us { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1rem 2rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .features-strip { grid-template-columns: 1fr 1fr; }
+    .programmes-grid, .testi-grid, .news-grid { grid-template-columns: 1fr; }
+    .admissions-timeline { grid-template-columns: 1fr 1fr; }
+    .admissions-timeline::before { display: none; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="brand-icon">M</div>
+    <div class="brand-name">Maplewood Prep <span>Prepare · Perform · Prevail</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="goTo('home')">Home</a></li>
+    <li><a href="#" onclick="goTo('about')">About</a></li>
+    <li><a href="#" onclick="goTo('programmes')">Programmes</a></li>
+    <li><a href="#" onclick="goTo('admissions')">Admissions</a></li>
+    <li><a href="#" onclick="goTo('news')">News</a></li>
+    <li><a href="#" onclick="goTo('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="goTo('contact')">Get Prospectus</button>
+    <button class="btn-green" onclick="openEnquiry()">Apply Now →</button>
+  </div>
+</nav>
+
+<!-- =================== HOME =================== -->
+<div id="page-home" class="page-section active">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Admissions Open · 2026/2027 Session</div>
+      <h1 class="hero-title">
+        Shape Tomorrow's<br>
+        <span class="highlight">Leaders</span><br>
+        Today.
+      </h1>
+      <p class="hero-sub">Maplewood Preparatory delivers a world-class, future-focused education from Nursery through Senior Secondary — combining academic rigor with real-world skills, technology, and character formation.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary-lg" onclick="goTo('admissions')">Apply for Admission →</button>
+        <button class="btn-outline-lg" onclick="goTo('about')">▶ Watch Our Story</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="number">1,500+</div><div class="label">Students Enrolled</div></div>
+        <div class="hero-stat"><div class="number">99%</div><div class="label">WAEC Pass Rate</div></div>
+        <div class="hero-stat"><div class="number">72</div><div class="label">Qualified Staff</div></div>
+        <div class="hero-stat"><div class="number">18yr</div><div class="label">Track Record</div></div>
+      </div>
+    </div>
+    <div class="hero-image-panel">
+      <div class="hero-main-img"></div>
+      <div class="hero-float-card card-1">
+        <div class="float-card-label">2024 Results</div>
+        <div class="float-card-value">99%</div>
+        <div class="float-card-sub">WAEC Pass Rate</div>
+      </div>
+      <div class="hero-float-card card-2">
+        <div class="float-card-label">Best School Award</div>
+        <div class="float-card-value">🏆</div>
+        <div class="float-card-sub">State Award 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon">🖥️</div>
+      <h3>STEM & Tech Labs</h3>
+      <p>Dedicated robotics, coding, and science labs equipped with the latest hardware and software tools.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🏊</div>
+      <h3>World-Class Facilities</h3>
+      <p>Olympic pool, full-size football pitch, basketball court, and a 400-seat auditorium.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌍</div>
+      <h3>Global Curriculum</h3>
+      <p>WAEC, Cambridge IGCSE, and AP options available. University counselling from SS1.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🛡️</div>
+      <h3>Safe & Secure Campus</h3>
+      <p>24/7 security, biometric access, CCTV, school bus service, and a dedicated medical bay.</p>
+    </div>
+  </div>
+
+  <!-- PROGRAMMES PREVIEW -->
+  <section class="programmes">
+    <div class="programmes-header">
+      <div>
+        <div class="section-label">Academic Tracks</div>
+        <h2 class="section-h2">Programmes Built<br>for Every Stage</h2>
+      </div>
+      <button class="btn-outline-lg" onclick="goTo('programmes')" style="padding: 0.65rem 1.5rem; font-size: 0.88rem;">View All Programmes →</button>
+    </div>
+    <div class="programmes-grid">
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Foundation</span>
+          <h3>Early Childhood</h3>
+          <p>Play-based, Montessori-inspired learning that builds confidence, social skills, and foundational literacy.</p>
+          <span class="prog-ages">Ages 0 – 5 · Crèche & Nursery</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Primary</span>
+          <h3>Primary School</h3>
+          <p>A structured yet inspiring curriculum building mastery in core subjects, arts, and digital literacy.</p>
+          <span class="prog-ages">Ages 6 – 11 · Pry 1 – 6</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Junior Secondary</span>
+          <h3>JSS Programme</h3>
+          <p>Broad-based curriculum expanding critical thinking, language skills, and vocational exposure.</p>
+          <span class="prog-ages">Ages 12 – 14 · JSS 1 – 3</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Senior Secondary</span>
+          <h3>SSS Programme</h3>
+          <p>Science, Arts & Commerical tracks with expert tutors and 100% WAEC success guarantees.</p>
+          <span class="prog-ages">Ages 15 – 18 · SSS 1 – 3</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">After-School</span>
+          <h3>Co-curriculars</h3>
+          <p>Over 20 clubs — debate, chess, robotics, drama, music, and competitive sports federations.</p>
+          <span class="prog-ages">All Age Groups</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Boarding</span>
+          <h3>Boarding House</h3>
+          <p>A structured, supervised boarding programme with balanced meals, study hours, and weekend activities.</p>
+          <span class="prog-ages">JSS1 – SSS3</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-us">
+    <div class="why-us-image">
+      <div class="why-main-img"></div>
+      <div class="why-accent-box">
+        <div class="big">8,000+</div>
+        <div class="sub">Alumni Worldwide 🌍</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">Why Maplewood</div>
+      <h2 class="section-h2" style="margin-bottom: 1.2rem;">A Different Kind<br>of School</h2>
+      <p style="color: var(--muted); line-height: 1.8; margin-bottom: 2rem; font-size: 0.95rem;">Founded in 2007 by Dr. Bartholomew Snagglewick — a Cambridge-educated educator who returned home to transform Nigerian education — Maplewood Prep was built on one belief: every child is a genius waiting to be unlocked.</p>
+      <div class="why-features">
+        <div class="why-feature">
+          <div class="why-feature-icon">🔬</div>
+          <div class="why-feature-text">
+            <h4>Innovation-Led Learning</h4>
+            <p>Our STEM labs, robotics club, and CodeMaplewood programme ensure students are builders, not just consumers of technology.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">🧠</div>
+          <div class="why-feature-text">
+            <h4>Personalised Academic Support</h4>
+            <p>Class sizes capped at 22. Every student has a personal academic mentor who tracks their growth termly.</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-icon">🌱</div>
+          <div class="why-feature-text">
+            <h4>Whole-Child Development</h4>
+            <p>Beyond grades — we nurture leadership, emotional intelligence, and community responsibility in every student.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-sec">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Parent & Alumni Stories</div>
+    <h2 class="section-h2">The Maplewood Difference</h2>
+    <div class="testi-grid" style="margin-top: 3rem;">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Maplewood transformed my son from a shy, average student into a confident, award-winning debater. I cannot put a price on what this school has done for him."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">F</div>
+          <div>
+            <div class="testi-name">Folake Balogun-Ayeni</div>
+            <div class="testi-role">Parent · SS2</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I graduated in 2020 with 9 distinctions. I'm now in my final year at UTH Ibadan studying Medicine. Maplewood gave me the discipline and hunger to excel."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <div class="testi-name">Dr. (in-training) Daniel Eze</div>
+            <div class="testi-role">Alumni · Class of 2020</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The boarding house staff treat every child like their own. My daughter calls the school her 'second home' — there is truly no higher recommendation."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ambassador (Rtd.) Aisha Kabir</div>
+            <div class="testi-role">Parent · Two Boarders</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="cta-band">
+    <h2>Your Child Deserves the Best.<br>Give Them Maplewood.</h2>
+    <p>Limited spaces remain for the 2026/2027 academic session. Apply today and secure your child's spot.</p>
+    <button class="cta-btn" onclick="openEnquiry()">Begin Application Now →</button>
+  </div>
+</div>
+
+<!-- =================== ADMISSIONS PAGE =================== -->
+<div id="page-admissions" class="page-section">
+  <div style="padding: 9rem 3.5rem 5rem; background: var(--card-bg); text-align: center; border-bottom: 1px solid var(--border);">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Join Maplewood</div>
+    <h1 class="section-h2" style="font-size: 3.5rem;">Admissions 2026/2027</h1>
+    <p style="color: var(--muted); max-width: 600px; margin: 1rem auto; line-height: 1.8;">A transparent, straightforward process designed to find and welcome the best young minds to our community.</p>
+  </div>
+
+  <section class="admissions-sec">
+    <div class="admissions-header">
+      <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">The Process</div>
+      <h2 class="section-h2" style="text-align: center; margin-bottom: 0.5rem;">How to Apply</h2>
+      <p style="text-align: center; color: var(--muted); max-width: 500px; margin: 0 auto 3rem;">4 simple steps from enquiry to enrolment — completed in as little as one week.</p>
+    </div>
+    <div class="admissions-timeline">
+      <div class="timeline-step"><div class="timeline-dot">1</div><h4>Submit Form</h4><p>Fill in the online application form or collect a physical form from our admissions office.</p></div>
+      <div class="timeline-step"><div class="timeline-dot">2</div><h4>Assessment</h4><p>Students in JSS1 and above sit a short placement assessment in English, Maths, and Science.</p></div>
+      <div class="timeline-step"><div class="timeline-dot">3</div><h4>Interview</h4><p>An informal parent-child meeting with our Head of Admissions to discuss expectations and fit.</p></div>
+      <div class="timeline-step"><div class="timeline-dot">4</div><h4>Enrol</h4><p>Receive your offer letter, accept, pay fees, and officially become a Maplewood student!</p></div>
+    </div>
+    <div class="admissions-form-wrapper">
+      <div class="form-header">
+        <h3>Admission Application Form</h3>
+        <p>Complete all fields below. One of our advisors will confirm your application within 24 hours.</p>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Parent / Guardian First Name</label><input type="text" placeholder="e.g. Adaeze"></div>
+        <div class="form-field"><label>Parent / Guardian Surname</label><input type="text" placeholder="e.g. Nwosu"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000"></div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Child's Full Name</label><input type="text" placeholder="Child's name"></div>
+        <div class="form-field"><label>Date of Birth</label><input type="date"></div>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Class Applying For</label>
+          <select>
+            <option>-- Select Class --</option>
+            <option>Crèche</option><option>Nursery 1</option><option>Nursery 2</option>
+            <option>Primary 1</option><option>Primary 2</option><option>Primary 3</option>
+            <option>Primary 4</option><option>Primary 5</option><option>Primary 6</option>
+            <option>JSS 1</option><option>JSS 2</option><option>JSS 3</option>
+            <option>SSS 1 (Science)</option><option>SSS 1 (Arts)</option><option>SSS 1 (Commercial)</option>
+            <option>SSS 2</option><option>SSS 3</option>
+          </select>
+        </div>
+        <div class="form-field"><label>School Type</label>
+          <select>
+            <option>Day Student</option>
+            <option>Boarding Student (Male)</option>
+            <option>Boarding Student (Female)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field"><label>Previous School (if applicable)</label><input type="text" placeholder="Name of previous school"></div>
+      <div class="form-field"><label>How did you hear about us?</label>
+        <select>
+          <option>Friend / Family Referral</option><option>Social Media</option>
+          <option>Google Search</option><option>School Fair</option><option>Newspaper / Magazine</option><option>Other</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Additional Information / Special Needs</label><textarea placeholder="Any important details we should know about your child..."></textarea></div>
+      <button class="form-submit" onclick="alert('Application submitted! ✅ Our team will contact you within 24 hours.')">Submit Application →</button>
+    </div>
+  </section>
+</div>
+
+<!-- =================== ABOUT PAGE =================== -->
+<div id="page-about" class="page-section">
+  <div style="padding: 9rem 3.5rem 5rem; background: var(--card-bg); text-align: center; border-bottom: 1px solid var(--border);">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Our Story</div>
+    <h1 class="section-h2" style="font-size: 3.5rem;">About Maplewood Prep</h1>
+    <p style="color: var(--muted); max-width: 600px; margin: 1rem auto; line-height: 1.8;">Founded on a bold idea. Built on years of excellence. Driven by a relentless belief in the African child.</p>
+  </div>
+  <section class="why-us" style="background: var(--navy);">
+    <div class="why-us-image">
+      <div class="why-main-img" style="background-image: url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=700&q=80'); height: 440px;"></div>
+    </div>
+    <div>
+      <div class="section-label">Founder's Story</div>
+      <h2 class="section-h2" style="margin-bottom: 1rem;">Dr. Bartholomew Q. Snagglewick</h2>
+      <p style="color: var(--muted); line-height: 1.85; margin-bottom: 1.2rem;">After completing his doctorate in Education Policy at Cambridge, Dr. Snagglewick turned down three lucrative offers in Europe to return home. "I kept asking myself — who is going to fix education here if we all leave?" he said at the 2023 TEDx Lagos stage.</p>
+      <p style="color: var(--muted); line-height: 1.85;">In 2007, with a leased building and 47 students, Maplewood Prep opened its doors. Today, the school spans a 15-acre campus, serves over 1,500 students, and has produced senators, scientists, musicians, and Olympians.</p>
+    </div>
+  </section>
+</div>
+
+<!-- =================== PROGRAMMES PAGE =================== -->
+<div id="page-programmes" class="page-section">
+  <div style="padding: 9rem 3.5rem 5rem; background: var(--card-bg); text-align: center; border-bottom: 1px solid var(--border);">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Academic Offerings</div>
+    <h1 class="section-h2" style="font-size: 3.5rem;">Our Programmes</h1>
+  </div>
+  <section class="programmes">
+    <div class="programmes-grid" style="grid-template-columns: repeat(2,1fr);">
+      <div class="prog-card" style="display: flex; flex-direction: column;">
+        <div class="prog-img"></div>
+        <div class="prog-content" style="flex: 1;">
+          <span class="prog-tag">Foundation</span>
+          <h3>Early Childhood (Crèche & Nursery)</h3>
+          <p>Holistic care for children from 3 months. Montessori-certified teachers. Sensory rooms, music corners, and outdoor exploration spaces. Parent progress reports every two weeks.</p>
+          <span class="prog-ages">Ages 0 – 5</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Primary</span>
+          <h3>Primary Education (Pry 1 – 6)</h3>
+          <p>English, Maths, Basic Science, Social Studies, Fine Arts, French from Primary 3, and digital literacy. Cambridge-aligned assessments and BECE preparation in Primary 6.</p>
+          <span class="prog-ages">Ages 6 – 11</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Junior Secondary</span>
+          <h3>JSS 1 – 3</h3>
+          <p>Broad curriculum with all core JSCE subjects. Dedicated coding lab, agricultural science plots, and weekly career awareness sessions. 100% Junior WAEC pass rate since 2015.</p>
+          <span class="prog-ages">Ages 12 – 14</span>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-img"></div>
+        <div class="prog-content">
+          <span class="prog-tag">Senior Secondary</span>
+          <h3>SSS 1 – 3 (Science / Arts / Commercial)</h3>
+          <p>Expert subject specialists. University counselling from SSS1. Mock exam practice, JAMB tutorials, and optional Cambridge IGCSE courses. 99% WAEC pass rate in 2024.</p>
+          <span class="prog-ages">Ages 15 – 18</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== NEWS PAGE =================== -->
+<div id="page-news" class="page-section">
+  <div style="padding: 9rem 3.5rem 5rem; background: var(--card-bg); text-align: center; border-bottom: 1px solid var(--border);">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Stay Updated</div>
+    <h1 class="section-h2" style="font-size: 3.5rem;">News & Events</h1>
+  </div>
+  <section class="news-sec">
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-img"></div>
+        <div class="news-body">
+          <span class="news-tag-chip">Achievement</span>
+          <div class="news-title">Maplewood Wins Inter-School Robotics Challenge for the 3rd Consecutive Year</div>
+          <div class="news-date">May 15, 2025</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img"></div>
+        <div class="news-body">
+          <span class="news-tag-chip">Academic</span>
+          <div class="news-title">2024 WAEC Results: Maplewood Posts Record 99% Distinction Rate</div>
+          <div class="news-date">September 3, 2024</div>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-img"></div>
+        <div class="news-body">
+          <span class="news-tag-chip">Admissions</span>
+          <div class="news-title">Spaces Still Available: Apply Now for 2026/2027 Before Deadline</div>
+          <div class="news-date">April 20, 2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =================== CONTACT PAGE =================== -->
+<div id="page-contact" class="page-section">
+  <div style="padding: 9rem 3.5rem 5rem; background: var(--card-bg); text-align: center; border-bottom: 1px solid var(--border);">
+    <div class="section-label" style="display: block; text-align: center; margin-bottom: 0.5rem;">Talk to Us</div>
+    <h1 class="section-h2" style="font-size: 3.5rem;">Contact Us</h1>
+  </div>
+  <section style="padding: 6rem 3.5rem; display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; max-width: 1200px; margin: 0 auto; align-items: start;">
+    <div>
+      <h2 class="section-h2" style="margin-bottom: 1.5rem;">We're here<br>for you.</h2>
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div style="padding: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📞</div>
+          <div style="font-weight: 700; margin-bottom: 0.3rem;">Admissions Hotline</div>
+          <div style="color: var(--muted);">+234 803 456 7890</div>
+        </div>
+        <div style="padding: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">✉️</div>
+          <div style="font-weight: 700; margin-bottom: 0.3rem;">Email</div>
+          <div style="color: var(--muted);">hello@maplewoodprep.edu.ng</div>
+        </div>
+        <div style="padding: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;">
+          <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">📍</div>
+          <div style="font-weight: 700; margin-bottom: 0.3rem;">Campus Address</div>
+          <div style="color: var(--muted);">22 Snagglewick Boulevard<br>Maplewood Estate, Ogun State</div>
+        </div>
+      </div>
+    </div>
+    <div class="admissions-form-wrapper">
+      <div class="form-header">
+        <h3>Send an Enquiry</h3>
+        <p>We typically respond within 4 working hours.</p>
+      </div>
+      <div class="form-grid-2">
+        <div class="form-field"><label>Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-field"><label>Phone</label><input type="tel" placeholder="+234…"></div>
+      </div>
+      <div class="form-field"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="form-field"><label>Subject</label>
+        <select>
+          <option>Admissions Enquiry</option>
+          <option>Fees & Financial Information</option>
+          <option>School Tour Booking</option>
+          <option>Boarding Information</option>
+          <option>Partnership / Collaboration</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-field"><label>Message</label><textarea placeholder="Your message..."></textarea></div>
+      <button class="form-submit" onclick="alert('Message sent! ✅ We will respond within 4 hours.')">Send Message →</button>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.5rem;">
+        <div class="brand-icon">M</div>
+        <div class="brand-name" style="font-size: 1.2rem;">Maplewood Prep</div>
+      </div>
+      <p class="footer-brand-text">Shaping tomorrow's leaders through world-class education, character formation, and relentless ambition.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#" onclick="goTo('home')">Home</a></li>
+        <li><a href="#" onclick="goTo('about')">About</a></li>
+        <li><a href="#" onclick="goTo('programmes')">Programmes</a></li>
+        <li><a href="#" onclick="goTo('news')">News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Admissions</h4>
+      <ul>
+        <li><a href="#" onclick="goTo('admissions')">Apply Now</a></li>
+        <li><a href="#">School Fees</a></li>
+        <li><a href="#">Scholarships</a></li>
+        <li><a href="#">Prospectus</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+2348034567890">+234 803 456 7890</a></li>
+        <li><a href="mailto:hello@maplewoodprep.edu.ng">hello@maplewoodprep.edu.ng</a></li>
+        <li><a href="#">22 Snagglewick Boulevard</a></li>
+        <li><a href="#">Maplewood Estate, Ogun State</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Maplewood Preparatory School. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Use</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="enquiryModal" onclick="closeIfOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close-btn" onclick="closeEnquiry()">✕</button>
+    <h2>Apply to Maplewood</h2>
+    <p>Quick enquiry form. We will follow up within 24 hours.</p>
+    <div class="form-grid-2">
+      <div class="form-field"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+      <div class="form-field"><label>Phone</label><input type="tel" placeholder="+234…"></div>
+    </div>
+    <div class="form-field"><label>Child's Name</label><input type="text" placeholder="Child's name"></div>
+    <div class="form-field"><label>Class Applying For</label>
+      <select>
+        <option>Nursery</option><option>Primary</option><option>JSS 1</option><option>JSS 2</option><option>JSS 3</option><option>SSS 1</option><option>SSS 2</option><option>SSS 3</option>
+      </select>
+    </div>
+    <button class="form-submit" onclick="alert('Enquiry received! ✅'); closeEnquiry()">Submit Enquiry →</button>
+  </div>
+</div>
+
+<script>
+  function goTo(page) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById('page-' + page);
+    if (el) { el.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  function openEnquiry() { document.getElementById('enquiryModal').classList.add('open'); }
+  function closeEnquiry() { document.getElementById('enquiryModal').classList.remove('open'); }
+  function closeIfOutside(e) { if (e.target.classList.contains('modal-overlay')) closeEnquiry(); }
+</script>
+</body>
+</html>
